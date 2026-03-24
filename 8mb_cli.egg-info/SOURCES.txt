@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+8mb_cli.egg-info/PKG-INFO
+8mb_cli.egg-info/SOURCES.txt
+8mb_cli.egg-info/dependency_links.txt
+8mb_cli.egg-info/entry_points.txt
+8mb_cli.egg-info/requires.txt
+8mb_cli.egg-info/top_level.txt
+eightmb/__init__.py
+eightmb/__main__.py
+eightmb/app.py
+eightmb/auto_resolution.py
+eightmb/compressor.py
+eightmb/hw_detect.py
+eightmb/utils.py

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "8mb-cli"
+version = "1.0.0"
+description = "TUI video compressor – compress videos to a target size using GPU-accelerated FFmpeg"
+readme = "README.md"
+license = {text = "CC-BY-NC-4.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.47.0",
+]
+
+[project.scripts]
+eightmb = "eightmb.app:main"
+
+[tool.setuptools.packages.find]
+include = ["eightmb*"]

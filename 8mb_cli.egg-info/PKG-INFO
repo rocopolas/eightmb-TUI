@@ -1,0 +1,74 @@
+Metadata-Version: 2.4
+Name: 8mb-cli
+Version: 1.0.0
+Summary: TUI video compressor – compress videos to a target size using GPU-accelerated FFmpeg
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: textual>=0.47.0
+
+# 8mb-cli
+
+**TUI video compressor for Linux** – compress videos to a target file size using GPU-accelerated FFmpeg. Inspired by [8mb.local](https://github.com/JMS1717/8mb.local).
+
+![screenshot](https://img.shields.io/badge/TUI-Textual-blueviolet)
+
+## Features
+
+- 🎮 **GPU acceleration** – Auto-detects NVIDIA NVENC, Intel QSV, AMD/Intel VAAPI
+- 🖥️ **CPU fallback** – libx264/libx265/libaom-av1 when no GPU available
+- 🎯 **Target size presets** – 8, 10, 25, 50, 100 MB or custom
+- 🎬 **Codec selection** – H.264, HEVC, AV1 (hardware or software)
+- ✂️ **Video trimming** – Start/end time in seconds or HH:MM:SS
+- 📐 **Resolution control** – Max width/height, auto-resolution by bitrate
+- 🔄 **Auto-retry** – Re-encodes with lower bitrate if output exceeds target
+- 📊 **Real-time progress** – Progress bar, speed, ETA, output size
+- 📋 **History** – Tracks completed jobs
+- ⛔ **Cancel support** – Stop encoding mid-job
+
+## Requirements
+
+- Python ≥ 3.10
+- `ffmpeg` and `ffprobe` on PATH
+- Optional: NVIDIA drivers, Intel media-driver, or AMD Mesa for GPU acceleration
+
+## Install
+
+```bash
+# Crear el entorno virtual
+python -m venv .venv
+
+# Activarlo (elige tu shell)
+source .venv/bin/activate        # bash/zsh
+source .venv/bin/activate.fish   # fish 
+
+# Instalar la aplicación
+pip install -e .
+```
+
+## Usage
+
+```bash
+# Run the TUI
+eightmb
+
+# Or directly
+python -m eightmb.app
+```
+
+1. Enter a video file path
+2. Select target size (default: 8 MB)
+3. Choose codec (auto-detects best available)
+4. Click **Compress** or press Enter
+5. Watch progress in real-time
+
+## Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| `q` | Quit |
+| `Ctrl+C` | Cancel current job |
+
+## License
+
+MIT
