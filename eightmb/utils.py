@@ -14,6 +14,11 @@ VIDEO_EXTENSIONS = {
     ".ogv", ".vob",
 }
 
+AUDIO_EXTENSIONS = {
+    ".mp3", ".m4a", ".aac", ".wav", ".flac", ".ogg", ".oga", ".opus",
+    ".wma", ".alac", ".aiff", ".aif", ".m4b",
+}
+
 
 def get_gpu_env() -> dict[str, str]:
     """Return an environment dict with NVIDIA/CUDA library paths set."""
@@ -136,3 +141,14 @@ def format_size(size_bytes: int) -> str:
 def is_video_file(path: str) -> bool:
     """Check if a file path has a video extension."""
     return Path(path).suffix.lower() in VIDEO_EXTENSIONS
+
+
+def is_audio_file(path: str) -> bool:
+    """Check if a file path has an audio extension."""
+    return Path(path).suffix.lower() in AUDIO_EXTENSIONS
+
+
+def is_media_file(path: str) -> bool:
+    """Check if a file path is recognized as audio or video."""
+    suffix = Path(path).suffix.lower()
+    return suffix in VIDEO_EXTENSIONS or suffix in AUDIO_EXTENSIONS

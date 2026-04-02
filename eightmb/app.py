@@ -38,7 +38,7 @@ from textual.widgets import (
 
 from .compressor import CompressJob, CompressProgress, CompressResult, compress_video
 from .hw_detect import get_available_codecs, get_hw_info
-from .utils import ffprobe_info, format_size, format_time, is_video_file
+from .utils import ffprobe_info, format_size, format_time, is_audio_file, is_media_file
 
 # -- History file --
 HISTORY_FILE = os.path.expanduser("~/.local/share/8mb-cli/history.json")
@@ -110,7 +110,7 @@ FileBrowserScreen {
 
 
 class FileBrowserScreen(ModalScreen[str]):
-    """Modal screen for browsing the filesystem and picking a video file."""
+    """Modal screen for browsing the filesystem and picking a media file."""
 
     CSS = FILE_BROWSER_CSS
     BINDINGS = [
@@ -123,7 +123,7 @@ class FileBrowserScreen(ModalScreen[str]):
 
     def compose(self) -> ComposeResult:
         with Vertical(id="browser-dialog"):
-            yield Static("📂 Select a video file", id="browser-title")
+            yield Static("📂 Select a media file", id="browser-title")
             yield Static(self.current_dir, id="browser-path")
             yield ListView(id="browser-list")
             with Horizontal(id="browser-buttons"):
@@ -165,14 +165,15 @@ class FileBrowserScreen(ModalScreen[str]):
             full = os.path.join(self.current_dir, entry)
             if os.path.isdir(full):
                 dirs.append(entry)
-            elif is_video_file(full):
+            elif is_media_file(full):
                 files.append(entry)
 
         for d in dirs:
             lv.append(ListItem(Label(f"📁 {d}"), name=f"dir:{d}"))
         for f in files:
             size = os.path.getsize(os.path.join(self.current_dir, f))
-            lv.append(ListItem(Label(f"🎬 {f}  [{format_size(size)}]"), name=f"file:{f}"))
+            icon = "🎵" if is_audio_file(os.path.join(self.current_dir, f)) else "🎬"
+            lv.append(ListItem(Label(f"{icon} {f}  [{format_size(size)}]"), name=f"file:{f}"))
 
     @on(ListView.Selected, "#browser-list")
     def on_item_selected(self, event: ListView.Selected) -> None:
@@ -370,7 +371,7 @@ class EightMBApp(App):
     """8mb-cli TUI application."""
 
     TITLE = "8mb-cli"
-    SUB_TITLE = "Video Compressor"
+    SUB_TITLE = "Media Compressor"
     CSS = CSS
     BINDINGS = [
         Binding("q", "quit", "Quit", show=True),
@@ -391,7 +392,7 @@ class EightMBApp(App):
 
             # File input
             with Horizontal(id="file-row"):
-                yield Input(placeholder="Video file path (drag & drop or type)…", id="file-input")
+                yield Input(placeholder="Video or audio file path (drag & drop or type)…", id="file-input")
                 yield Button("📂 Browse", id="browse-btn", variant="primary")
 
             yield Static("", id="file-info-box")
@@ -552,7 +553,7 @@ class EightMBApp(App):
     def on_file_input_changed(self, event: Input.Changed | Input.Submitted) -> None:
         """Probe file when path changes."""
         path = event.value.strip().strip("'\"")
-        if path and os.path.isfile(path) and is_video_file(path):
+        if path and os.path.isfile(path) and is_media_file(path):
             self._probe_file(path)
         else:
             try:
@@ -562,7 +563,7 @@ class EightMBApp(App):
 
     @work(thread=True)
     def _probe_file(self, path: str) -> None:
-        """Probe video file in background."""
+        """Probe media file in background."""
         try:
             info = ffprobe_info(path)
             self.probe_info = info
@@ -633,10 +634,10 @@ class EightMBApp(App):
         file_input = self.query_one("#file-input", Input)
         path = file_input.value.strip().strip("'\"")
         if not path or not os.path.isfile(path):
-            self._log("❌ Please enter a valid video file path")
+            self._log("❌ Please enter a valid media file path")
             return
-        if not is_video_file(path):
-            self._log("❌ Not a recognized video file extension")
+        if not is_media_file(path):
+            self._log("❌ Not a recognized video or audio file extension")
             return
 
         # Gather options
@@ -675,7 +676,11 @@ class EightMBApp(App):
             start_time=trim_start.value.strip() or None,
             end_time=trim_end.value.strip() or None,
             auto_resolution=auto_res_switch.value,
+            audio_only=is_audio_file(path),
         )
+
+        if job.audio_only:
+            self._log("🎵 Audio input detected – compressing to M4A audio-only output")
 
         self._start_compression(job)
 

@@ -1,6 +1,6 @@
 # eightmb-TUI
 
-**TUI video compressor for Linux** – compress videos to a target file size using GPU-accelerated FFmpeg. Inspired by [8mb.local](https://github.com/JMS1717/8mb.local).
+**TUI media compressor for Linux** – compress videos or audio to a target file size using GPU-accelerated FFmpeg. Inspired by [8mb.local](https://github.com/JMS1717/8mb.local).
 
 ![screenshot](https://img.shields.io/badge/TUI-Textual-blueviolet)
 
@@ -10,6 +10,7 @@
 - 🖥️ **CPU fallback** – libx264/libx265/libaom-av1 when no GPU available
 - 🎯 **Target size presets** – 8, 10, 25, 50, 100 MB or custom
 - 🎬 **Codec selection** – H.264, HEVC, AV1 (hardware or software)
+- 🎵 **Audio support** – Accepts audio inputs and can export `.m4a`
 - ✂️ **Video trimming** – Start/end time in seconds or HH:MM:SS
 - 📐 **Resolution control** – Max width/height, auto-resolution by bitrate
 - 🔄 **Auto-retry** – Re-encodes with lower bitrate if output exceeds target
@@ -51,7 +52,7 @@ ln -sf $(pwd)/.venv/bin/eightmb ~/.local/bin/eightmb
 eightmb
 ```
 
-1. Enter a video file path
+1. Enter a video or audio file path
 2. Select target size (default: 8 MB)
 3. Choose codec (auto-detects best available)
 4. Click **Compress** or press Enter
